@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="cloud-canvas" aria-hidden="true"></canvas>
+    <header role="banner">
+        <h1>Weather Dashboard</h1>
+        <button id="dark-mode-toggle" aria-label="Toggle dark mode" tabindex="0">🌙</button>
+    </header>
+    <main role="main">
+        <section class="search-section" aria-label="Search for city">
+            <form id="search-form" role="search" aria-label="City search form">
+                <input type="text" id="city-input" placeholder="Enter city name" aria-label="City name" autocomplete="off" tabindex="0">
+                <button type="submit" aria-label="Search for city" tabindex="0">Search</button>
+                <button type="button" id="voice-search" aria-label="Speak city name" tabindex="0">🎤</button>
+                <span id="voice-result" aria-live="polite" style="margin-left:0.5rem;"></span>
+            </form>
+            <div id="recent-cities" class="recent-cities" aria-label="Recently searched cities" role="list"></div>
+        </section>
+        <section id="current-weather" aria-label="Current Weather" role="region">
+            <div id="loading-spinner" class="loading-spinner" style="display:none;" aria-live="polite" aria-label="Loading weather data"></div>
+            <div id="lottie-weather" class="lottie-weather" aria-hidden="true"></div>
+            <!-- Current weather info will be rendered here -->
+        </section>
+        <section id="forecast" aria-label="5-Day Forecast" role="region">
+            <h2>5-Day Forecast</h2>
+            <div class="forecast-cards" aria-label="Forecast cards" role="list">
+                <!-- Forecast cards will be rendered here -->
+            </div>
+        </section>
+    </main>
+    <footer role="contentinfo">
+        <p>&copy; 2025 Weather Dashboard</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/date-fns@3.6.0/dist/date-fns.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.0/lottie.min.js"></script>
+    <script type="module" src="events.js"></script>
+</body>
+</html>
